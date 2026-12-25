@@ -1,0 +1,104 @@
+PROJECT COMMANDER: ITEMS AND PROGRESSION
+As of December 25, 2026. You are the Commander: your allies do the fighting.
+
+
+ITEMS IN THE MOD
+
+Command Board
+  Get:  10 wood, crafted by hand
+  Does: Right-click the placed board to choose your party
+
+Commander's Badge (accessory)
+  Get:  8 copper or tin ore and 5 wood, at a work bench
+  Does: Grants the Commander buff
+
+War Horn (wooden starter)
+  Get:  12 wood, at a work bench
+  Does: Left click marks a target. Right click gives the party 20% more damage
+        and 5 defense for 5 seconds (20 second cooldown)
+
+Commander's Hat
+  Get:  Merchant, 5 silver
+  Does: 2 defense
+
+Commander's Coat
+  Get:  Merchant, 5 silver
+  Does: 3 defense
+
+Commander's Trousers
+  Get:  Merchant, 5 silver
+  Does: 2 defense
+
+War Banner
+  Get:  3 silk and 12 wood, at a work bench
+  Does: Left click plants it, or takes it back and calls the party to you.
+        Right click toggles sizing, where the scroll wheel sets the aura from 4 to
+        30 tiles (starts at 14). The party stays in the aura, around you while it
+        is held and around the banner once planted. It cannot mark targets
+
+Commander set bonus: grants the Commander buff and 1 extra party slot (2 in total).
+
+Commandant's Hat, Coat and Trousers
+  Get:  Clothier (arrives after Skeletron), 2 gold each
+  Does: 6, 7 and 6 defense
+  Set:  grants the Commander buff, 2 extra party slots (3 in total), and the party
+        deals 50% more damage and has 10 more defense
+
+Commandant's Standard
+  Get:  Clothier, 3 gold
+  Does: Works like the War Banner. Party members in its aura deal 25% more damage
+        and have 8 more defense
+
+
+BUFFS
+
+Commander
+  Party members follow you with better movement, match your running speed and use
+  the Commander combat behaviour. Without it they act like normal town NPCs.
+
+Battle Cry
+  The horn's damage and defense boost.
+
+Winded
+  The horn cannot be blown yet.
+
+
+PROGRESSION
+Which items the player is expected to have at each stage.
+"Proposed" means it has not been decided.
+
+Very early (first day)
+  - Command Board
+  - Commander's Badge: the Guide follows and fights under command
+  - War Horn
+  - Party: 1 ally
+
+Before King Slime (proposed)
+  - Commander's set from the Merchant (15 silver in total; the Merchant moves in
+    once you have 50 silver)
+  - Party: 2 allies
+
+Before the Eye of Cthulhu (proposed)
+  - War Banner (silk needs a Loom, which needs a Sawmill and so iron or lead bars)
+  - Full Commander's set
+  - Party: 2 allies
+
+Before the Eater of Worlds or Brain of Cthulhu
+  - Nothing planned yet
+
+Before Queen Bee and Deerclops
+  - Nothing planned yet
+
+Before Skeletron
+  - Nothing planned yet
+
+Before the Wall of Flesh
+  - Commandant's set and Commandant's Standard from the Clothier (9 gold in total)
+  - Party: 3 allies
+
+Hardmode
+  - Nothing planned yet
+
+
+TESTING
+Type /commander in chat to receive the badge, the armor set, the banner and the horn.

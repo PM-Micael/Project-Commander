@@ -1,0 +1,93 @@
+Items: {
+	CommandantStandard: {
+		DisplayName: Commandant's Standard
+		Tooltip:
+			'''
+			Left click to plant the banner, holding the party around it
+			Left click again to take it back and call them to you
+			Right click to change the size of its aura with the scroll wheel
+			Party members in the aura deal 25% more damage and have 8 more defense
+			'''
+	}
+
+	CommandantHat: {
+		DisplayName: Commandant's Hat
+		Tooltip: ""
+	}
+
+	CommandantCoat: {
+		DisplayName: Commandant's Coat
+		Tooltip: ""
+	}
+
+	CommandantTrousers: {
+		DisplayName: Commandant's Trousers
+		Tooltip: ""
+	}
+
+	WarBanner: {
+		DisplayName: War Banner
+		Tooltip:
+			'''
+			Left click to plant the banner, holding the party around it
+			Left click again to take it back and call them to you
+			Right click to change the size of its aura with the scroll wheel
+			While held, your party stays within the aura
+			'''
+	}
+
+	WarHorn: {
+		DisplayName: War Horn
+		Tooltip:
+			'''
+			Left click to mark a target for your party
+			Right click to give your party 20% more damage and 5 defense for 5 seconds
+			'''
+	}
+
+	CommanderHat: {
+		DisplayName: Commander's Hat
+		Tooltip: ""
+	}
+
+	CommanderCoat: {
+		DisplayName: Commander's Coat
+		Tooltip: ""
+	}
+
+	CommanderTrousers: {
+		DisplayName: Commander's Trousers
+		Tooltip: ""
+	}
+
+	CommanderBadge: {
+		DisplayName: Commander's Badge
+		Tooltip: Grants the Commander buff
+	}
+
+	CommandBoard: {
+		DisplayName: Command Board
+		Tooltip: Right click the placed board to choose your party
+	}
+}
+
+Tiles.CommandBoardTile.MapEntry: Command Board
+
+Buffs: {
+	BattleCry: {
+		DisplayName: Battle Cry
+		Description: Your party deals 20% more damage and has 5 more defense
+	}
+
+	HornWinded: {
+		DisplayName: Winded
+		Description: The horn cannot be blown yet
+	}
+
+	InCommand: {
+		DisplayName: Commander
+		Description: Your party follows you and fights under your command
+	}
+}
+
+Projectiles.MendingSyringe.DisplayName: Mending Syringe

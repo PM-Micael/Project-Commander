@@ -1,0 +1,4 @@
+You are the Commander: your allies do the fighting.
+
+Prototype: build a Command Board, choose who joins your party and command them.
+Single player only.
