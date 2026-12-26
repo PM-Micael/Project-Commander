@@ -19,22 +19,25 @@ War Horn (wooden starter)
 
 Commander's Hat
   Get:  Merchant, 5 silver
-  Does: 2 defense
+  Does: 2 defense, +5 maximum Valor
 
 Commander's Coat
   Get:  Merchant, 5 silver
-  Does: 3 defense
+  Does: 3 defense, +5 maximum Valor
 
 Commander's Trousers
   Get:  Merchant, 5 silver
-  Does: 2 defense
+  Does: 2 defense, +5 maximum Valor
 
 War Banner
   Get:  3 silk and 12 wood, at a work bench
-  Does: Left click plants it, or takes it back and calls the party to you.
-        Right click toggles sizing, where the scroll wheel sets the aura from 4 to
-        30 tiles (starts at 14). The party stays in the aura, around you while it
-        is held and around the banner once planted. It cannot mark targets
+  Does: Left click spends 10 Valor on a rush: a dash-like burst of speed for you
+        and your whole party that tapers off over 2 seconds.
+        Right click turns sizing mode on or off. In it, left click plants the
+        banner or takes it back (calling the party to you) and the scroll wheel
+        sets the aura from 4 to 30 tiles (starts at 14). The aura is around
+        you whenever you carry the banner, in hand or not, and moves to the banner
+        once planted. The party stays inside it
 
 Commander set bonus: grants the Commander buff and 1 extra party slot (2 in total).
 
@@ -48,6 +51,18 @@ Commandant's Standard
   Get:  Clothier, 3 gold
   Does: Works like the War Banner. Party members in its aura deal 25% more damage
         and have 8 more defense
+
+Command Whistle
+  Get:  8 wood, at a work bench
+  Does: Opens a wheel of your party. Picking a fallen ally revives them for 10 Valor
+
+
+VALOR AND DEATH
+  - The commander holds 10 Valor, or 25 in the full Commander's set (+5 a piece).
+    It refills on entering a world
+  - +1 Valor for each hit a party member lands, each heal by the Nurse, and each
+    second the Dryad's ward holds an enemy. Target dummies and critters do not count
+  - A fallen party member returns after 10 seconds, or at once for 10 Valor
 
 
 BUFFS

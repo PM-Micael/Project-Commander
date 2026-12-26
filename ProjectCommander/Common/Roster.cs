@@ -25,6 +25,25 @@ namespace ProjectCommander.Common
 		public static readonly List<int> Party = new(); // NPC types, longest serving first
 		private static Point? board; // where those without a room come back
 
+		public const int ReviveCost = 10; // Valor
+		private const int DeathTime = 10 * 60;
+		private static readonly Dictionary<int, int> returning = new(); // ticks left for the fallen, by type
+
+		public static int SecondsLeft(int type) => (returning.GetValueOrDefault(type, DeathTime) + 59) / 60;
+
+		// Brings a fallen party member back at once, to the commander or their planted banner
+		public static bool Revive(int type) {
+			if (!Serving(type) || Find(type) != null || Known.Find(a => a.Type == type) is not Ally ally)
+				return false;
+
+			if (Spawn(ally) is not NPC npc)
+				return false;
+
+			returning.Remove(type);
+			npc.Bottom = Orders.Banner ?? Main.LocalPlayer.Bottom;
+			return true;
+		}
+
 		public static int Slots => Main.LocalPlayer.GetModPlayer<CommanderPlayer>().PartySlots;
 
 		// Those there is a slot for. Any beyond that, after taking the uniform off, wait as normal NPCs.
@@ -69,20 +88,26 @@ namespace ProjectCommander.Common
 				ally.Homeless = npc.homeless;
 				ally.Home = new Point(npc.homeTileX, npc.homeTileY);
 				ally.Variation = npc.townNpcVariationIndex;
+				returning.Remove(npc.type);
 			}
 
-			// A party member who is missing, dead or otherwise, is back at once, day or night
+			// A party member who is missing, dead or otherwise, is back after a short wait, day or night
 			foreach (int type in Party.Take(Slots)) {
-				if (Find(type) == null && Known.Find(a => a.Type == type) is Ally ally)
-					Spawn(ally);
+				if (Find(type) != null || Known.Find(a => a.Type == type) is not Ally ally)
+					continue;
+
+				int left = returning.GetValueOrDefault(type, DeathTime + 1) - 1;
+				returning[type] = left;
+				if (left <= 0 && Spawn(ally) != null)
+					returning.Remove(type);
 			}
 		}
 
-		private static void Spawn(Ally ally) {
+		private static NPC Spawn(Ally ally) {
 			Point at = !ally.Homeless ? ally.Home : board ?? new Point(Main.spawnTileX, Main.spawnTileY);
 			int index = NPC.NewNPC(new EntitySource_Misc("PartyReturn"), at.X * 16 + 8, at.Y * 16 + (ally.Homeless && board != null ? 16 : 0), ally.Type);
 			if (index >= Main.maxNPCs)
-				return;
+				return null;
 
 			NPC npc = Main.npc[index];
 			npc.GivenName = ally.Name;
@@ -92,11 +117,13 @@ namespace ProjectCommander.Common
 			npc.homeTileY = ally.Homeless ? at.Y : ally.Home.Y;
 			npc.netUpdate = true;
 			Main.NewText($"{npc.GivenOrTypeName} is back.", Color.LightGreen);
+			return npc;
 		}
 
 		public override void ClearWorld() {
 			Known.Clear();
 			Party.Clear();
+			returning.Clear();
 			board = null;
 		}
 

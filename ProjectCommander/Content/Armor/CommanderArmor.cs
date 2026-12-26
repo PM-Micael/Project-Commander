@@ -1,6 +1,7 @@
 using ProjectCommander.Common;
 using ProjectCommander.Content.Accessories;
 using ProjectCommander.Content.Buffs;
+using ProjectCommander.Content.Items;
 using ProjectCommander.Content.Weapons;
 using Terraria;
 using Terraria.ID;
@@ -15,8 +16,11 @@ namespace ProjectCommander.Content.Armor
 		protected abstract int Look { get; }
 		protected abstract int Defense { get; }
 		protected virtual int Price => Item.buyPrice(silver: 5);
+		protected virtual int Valor => 0; // added to the most the commander can hold
 
 		public override string Texture => "Terraria/Images/Item_" + Look;
+
+		public override void UpdateEquip(Player player) => player.GetModPlayer<CommanderPlayer>().MaxValor += Valor;
 
 		public override void SetDefaults() {
 			Item.CloneDefaults(Look);
@@ -30,6 +34,7 @@ namespace ProjectCommander.Content.Armor
 	{
 		protected override int Look => ItemID.PirateHat;
 		protected override int Defense => 2;
+		protected override int Valor => 5;
 
 		public override bool IsArmorSet(Item head, Item body, Item legs) =>
 			body.type == ModContent.ItemType<CommanderCoat>() && legs.type == ModContent.ItemType<CommanderTrousers>();
@@ -45,12 +50,14 @@ namespace ProjectCommander.Content.Armor
 	{
 		protected override int Look => ItemID.PirateShirt;
 		protected override int Defense => 3;
+		protected override int Valor => 5;
 	}
 
 	public class CommanderTrousers : CommanderPiece
 	{
 		protected override int Look => ItemID.PiratePants;
 		protected override int Defense => 2;
+		protected override int Valor => 5;
 	}
 
 	public class CommanderShop : GlobalNPC
@@ -77,7 +84,7 @@ namespace ProjectCommander.Content.Armor
 				ModContent.ItemType<WarBanner>(), ModContent.ItemType<WarHorn>(),
 				ModContent.ItemType<CommanderBadge>(),
 				ModContent.ItemType<CommandantHat>(), ModContent.ItemType<CommandantCoat>(),
-				ModContent.ItemType<CommandantTrousers>(), ModContent.ItemType<CommandantStandard>() })
+				ModContent.ItemType<CommandantTrousers>(), ModContent.ItemType<CommandantStandard>(), ModContent.ItemType<CommandWhistle>() })
 				caller.Player.QuickSpawnItem(caller.Player.GetSource_Misc("CommanderCommand"), type);
 		}
 	}

@@ -8,7 +8,8 @@ using Terraria.ModLoader;
 
 namespace ProjectCommander.Content.Weapons
 {
-	// A banner: left click plants it or takes it back, right click sizes its aura.
+	// A banner: left click uses its ability, for Valor. Right click turns sizing mode on or off, where
+	// left click plants it or takes it back and the scroll wheel sizes its aura.
 	// Each kind can strengthen the party members standing inside.
 	public abstract class CommandBanner : CommanderWeapon
 	{
@@ -17,6 +18,7 @@ namespace ProjectCommander.Content.Weapons
 		public string StandingTexture => Texture + "Standing";
 		public virtual float AuraDamage => 0f; // added to the party's damage, 0.25 being a quarter more
 		public virtual int AuraDefense => 0;
+		public virtual int AbilityCost => 10; // Valor
 
 		public override void SetDefaults() {
 			base.SetDefaults();
@@ -24,7 +26,29 @@ namespace ProjectCommander.Content.Weapons
 			Item.UseSound = SoundID.Item1;
 		}
 
-		protected override void Primary(Player player) => Orders.ToggleBanner(player);
+		protected override void Primary(Player player) {
+			if (Orders.Sizing) {
+				Orders.ToggleBanner(player);
+				return;
+			}
+
+			CommanderPlayer commander = player.GetModPlayer<CommanderPlayer>();
+			if (commander.Valor < AbilityCost)
+				Main.NewText("Not enough Valor.", Color.Orange);
+			else if (UseAbility(player))
+				commander.Valor -= AbilityCost;
+		}
+
+		// A burst of speed for the commander and the party, wherever they are. Returns false if it
+		// can't be used now, so nothing is paid.
+		protected virtual bool UseAbility(Player player) {
+			Rush rush = player.GetModPlayer<Rush>();
+			if (rush.Active)
+				return false;
+
+			rush.Begin();
+			return true;
+		}
 
 		protected override void Secondary(Player player) => Orders.ToggleSizing();
 	}

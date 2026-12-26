@@ -1,11 +1,21 @@
 Items: {
+	CommandWhistle: {
+		DisplayName: Command Whistle
+		Tooltip:
+			'''
+			Opens the wheel of your party
+			Pick a fallen ally to revive them for 10 Valor
+			'''
+	}
+
 	CommandantStandard: {
 		DisplayName: Commandant's Standard
 		Tooltip:
 			'''
-			Left click to plant the banner, holding the party around it
-			Left click again to take it back and call them to you
-			Right click to change the size of its aura with the scroll wheel
+			Left click to spend 10 Valor on a burst of speed for you and your party
+			Right click to turn sizing mode on or off. In it:
+			left click plants the banner or takes it back, and the scroll wheel sizes its aura
+			Your party stays within its aura around you while you carry it
 			Party members in the aura deal 25% more damage and have 8 more defense
 			'''
 	}
@@ -29,10 +39,10 @@ Items: {
 		DisplayName: War Banner
 		Tooltip:
 			'''
-			Left click to plant the banner, holding the party around it
-			Left click again to take it back and call them to you
-			Right click to change the size of its aura with the scroll wheel
-			While held, your party stays within the aura
+			Left click to spend 10 Valor on a burst of speed for you and your party
+			Right click to turn sizing mode on or off. In it:
+			left click plants the banner or takes it back, and the scroll wheel sizes its aura
+			Your party stays within its aura around you while you carry it
 			'''
 	}
 
@@ -47,17 +57,17 @@ Items: {
 
 	CommanderHat: {
 		DisplayName: Commander's Hat
-		Tooltip: ""
+		Tooltip: +5 maximum Valor
 	}
 
 	CommanderCoat: {
 		DisplayName: Commander's Coat
-		Tooltip: ""
+		Tooltip: +5 maximum Valor
 	}
 
 	CommanderTrousers: {
 		DisplayName: Commander's Trousers
-		Tooltip: ""
+		Tooltip: +5 maximum Valor
 	}
 
 	CommanderBadge: {

@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using ProjectCommander.Common;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -37,13 +38,18 @@ namespace ProjectCommander.Content.Projectiles
 				return;
 
 			if (target is Player commander) {
-				commander.Heal(System.Math.Min(Heal, commander.statLifeMax2 - commander.statLife));
+				int missing = System.Math.Min(Heal, commander.statLifeMax2 - commander.statLife);
+				if (missing > 0) {
+					commander.Heal(missing);
+					Valor.Gain();
+				}
 			}
 			else if (target is NPC ally) {
 				int amount = System.Math.Min(Heal, ally.lifeMax - ally.life);
 				if (amount > 0) {
 					ally.life += amount;
 					ally.HealEffect(amount);
+					Valor.Gain();
 				}
 			}
 			Projectile.Kill();

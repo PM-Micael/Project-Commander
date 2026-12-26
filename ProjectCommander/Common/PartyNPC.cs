@@ -27,6 +27,7 @@ namespace ProjectCommander.Common
 
 		private bool marching;
 		private float lastLeash; // to notice the aura being resized
+		private bool rushing;
 
 		private bool following; // our movement is in charge, not the normal AI
 		private bool moving;
@@ -64,8 +65,8 @@ namespace ProjectCommander.Common
 
 			CloseDoorBehind(npc);
 
-			// An aura, around the planted banner or the held one, is a boundary: anywhere inside it will do.
-			// Without one they follow the commander.
+			// An aura, around the planted banner or a commander carrying one, is a boundary: anywhere inside it
+			// will do. Without a banner they follow the commander.
 			bool aura = Orders.Banner != null || Orders.Carried;
 			Vector2 anchor = Orders.Banner ?? player.Bottom;
 			Vector2 center = Orders.Banner is Vector2 planted ? planted - new Vector2(0f, 24f) : player.Center; // as drawn
@@ -78,7 +79,7 @@ namespace ProjectCommander.Common
 				CatchUp(npc, anchor);
 
 			// Those with nothing to attack with defend themselves their own way
-			if (ArchetypeOf(npc) == Archetype.None && distance < leash && Threatened(npc)) {
+			if (ArchetypeOf(npc) == Archetype.None && npc.type != NPCID.Dryad && distance < leash && Threatened(npc)) {
 				Release(npc);
 				return true;
 			}
@@ -86,6 +87,7 @@ namespace ProjectCommander.Common
 			following = true;
 			npc.ai[0] = 0f;
 			Mend(npc);
+			Ward(npc);
 
 			// Let a hit push them back before they carry on
 			if (npc.justHit && npc.knockBackResist > 0f)
@@ -103,6 +105,14 @@ namespace ProjectCommander.Common
 				hasShot = false;
 				thinkTicks = replanTicks = 0;
 			}
+
+			// A rush is no use to someone still following an old plan
+			Rush rush = player.GetModPlayer<Rush>();
+			if (rush.Active && !rushing)
+				thinkTicks = replanTicks = 0;
+			rushing = rush.Active;
+			if (rushing && Main.rand.NextBool(3))
+				Dust.NewDust(npc.position, npc.width, npc.height, DustID.GoldFlame, -npc.velocity.X * 0.3f, 0f);
 
 			// Look a little ahead of a commander on the move, so the party goes before the aura has left them
 			bool wasMarching = marching;

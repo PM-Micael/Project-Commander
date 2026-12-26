@@ -317,6 +317,32 @@ namespace ProjectCommander.Common
 			fireCooldown = 60;
 		}
 
+		// The Dryad's ward protects friends and harms enemies around her. The game only keeps it up while
+		// she is in her casting state, so she is held in that, walking or not, for as long as there are
+		// enemies about.
+		private void Ward(NPC npc) {
+			const float Casting = 14f;
+			if (npc.type != NPCID.Dryad || Enemies(npc).Count == 0)
+				return;
+
+			npc.ai[0] = Casting;
+
+			// The ward harms over time, not in hits, so it earns by the second while it has hold of an enemy
+			if (Main.GameUpdateCount % 60 == 0 && Enemies(npc).Exists(enemy => enemy.HasBuff(BuffID.DryadsWardDebuff)))
+				Valor.Gain();
+
+			foreach (Projectile projectile in Main.ActiveProjectiles) {
+				if (projectile.type == ProjectileID.DryadsWardCircle && (int)projectile.ai[1] == npc.whoAmI) {
+					projectile.Center = npc.Center; // it goes where she goes
+					return;
+				}
+			}
+
+			int index = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileID.DryadsWardCircle,
+				0, 0f, Main.myPlayer, 0f, npc.whoAmI, npc.townNpcVariationIndex);
+			Main.projectile[index].npcProj = true;
+		}
+
 		// Weapon and ammo combine as they do for a player with nothing boosting them
 		private void Shoot(NPC npc, NPC enemy, Item weapon, Item ammo) {
 			Archetype archetype = ArchetypeOf(npc);
@@ -365,6 +391,7 @@ namespace ProjectCommander.Common
 			foreach (NPC other in Main.ActiveNPCs) {
 				if (other.CanBeChasedBy(npc) && area.Intersects(other.Hitbox)) {
 					other.StrikeNPC(other.CalculateHitInfo(Strength(npc, weapon.damage), direction, false, weapon.knockBack));
+					Valor.Hit(other);
 					hit = true;
 				}
 			}

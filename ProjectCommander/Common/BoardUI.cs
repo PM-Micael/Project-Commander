@@ -88,7 +88,7 @@ namespace ProjectCommander.Common
 				string kind = Lang.GetNPCNameValue(ally.Type);
 				Text(ally.Name == "" ? kind : $"{ally.Name} the {kind}", x + 48, y + 4, Color.White, 0.85f);
 				bool waiting = member && !Roster.Serving(ally.Type);
-				Text(waiting ? "Waiting for a slot" : npc == null ? "Dead" : member ? $"In party  {npc.life}/{npc.lifeMax}" : "At home", x + 48, y + 24,
+				Text(waiting ? "Waiting for a slot" : npc == null ? (member ? $"Back in {Roster.SecondsLeft(ally.Type)}s" : "Dead") : member ? $"In party  {npc.life}/{npc.lifeMax}" : "At home", x + 48, y + 24,
 					waiting ? Color.Orange : npc == null ? Color.Salmon : member ? Color.LightGreen : Color.LightGray, 0.75f);
 
 				string label = member ? "Dismiss" : Roster.Party.Count >= Roster.Slots ? "Swap In" : "Recruit";

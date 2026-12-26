@@ -28,7 +28,8 @@ namespace ProjectCommander.Common
 		private static float RunSpeed {
 			get {
 				Player commander = Main.LocalPlayer;
-				return Math.Clamp(Math.Abs(commander.velocity.X), commander.maxRunSpeed, Math.Max(commander.maxRunSpeed, commander.accRunSpeed));
+				float normal = Math.Clamp(Math.Abs(commander.velocity.X), commander.maxRunSpeed, Math.Max(commander.maxRunSpeed, commander.accRunSpeed));
+				return Math.Max(normal, commander.GetModPlayer<Rush>().Speed);
 			}
 		}
 

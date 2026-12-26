@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ProjectCommander.Content.Buffs;
 using ProjectCommander.Content.Weapons;
 using Terraria;
 using Terraria.Audio;
@@ -41,15 +42,36 @@ namespace ProjectCommander.Common
 		// The ground under the planted banner, or null while it is carried
 		public static Vector2? Banner { get; private set; }
 
-		// Held up and not planted, the banner has its aura around the commander
-		public static bool Carried => Banner == null && !Main.LocalPlayer.dead && Main.LocalPlayer.HeldItem.ModItem is CommandBanner;
+		// Unplanted, the aura is around whoever carries a banner, in hand or not
+		public static bool Carried => Banner == null && !Main.LocalPlayer.dead && Owned != null;
+
+		private static int lastHeld; // the banner type most recently in hand
+
+		// The banner in hand, or else the one last held if still carried, or else any carried
+		private static CommandBanner Owned {
+			get {
+				Player player = Main.LocalPlayer;
+				if (player.HeldItem.ModItem is CommandBanner held)
+					return held;
+
+				CommandBanner found = null;
+				for (int i = 0; i < 58; i++) {
+					if (player.inventory[i].ModItem is CommandBanner banner) {
+						if (banner.Type == lastHeld)
+							return banner;
+						found ??= banner;
+					}
+				}
+				return found;
+			}
+		}
 
 		private static int planted; // the item type of the banner in the ground
 
 		// The banner whose aura is out, planted or held
 		public static CommandBanner Flying =>
 			Banner != null ? ModContent.GetModItem(planted) as CommandBanner
-			: Carried ? Main.LocalPlayer.HeldItem.ModItem as CommandBanner
+			: Carried ? Owned
 			: null;
 
 		public static Vector2 AuraCentre => Banner is Vector2 at ? at - new Vector2(0f, 24f) : Main.LocalPlayer.Center;
@@ -115,10 +137,14 @@ namespace ProjectCommander.Common
 			Banner = null;
 			marked = -1;
 			size = DefaultSize;
+			lastHeld = 0;
 			Sizing = false;
 		}
 
 		public override void PostUpdatePlayers() {
+			if (Main.LocalPlayer.HeldItem.ModItem is CommandBanner inHand)
+				lastHeld = inHand.Type;
+
 			// Putting the banner away ends sizing
 			if (Sizing && (Main.LocalPlayer.dead || Main.LocalPlayer.HeldItem.ModItem is not CommandBanner))
 				Sizing = false;
@@ -139,7 +165,7 @@ namespace ProjectCommander.Common
 			if (mouseText >= 0)
 				layers.Insert(mouseText, new LegacyGameInterfaceLayer("ProjectCommander: Aura Size", () => {
 					if (Sizing)
-						Utils.DrawBorderString(Main.spriteBatch, $"Aura: {size} tiles (scroll)", new Vector2(Main.mouseX + 18, Main.mouseY + 18), Color.Cyan);
+						Utils.DrawBorderString(Main.spriteBatch, $"Sizing mode: {size} tiles\nScroll to resize\nLeft click to {(Banner == null ? "plant" : "take back")}", new Vector2(Main.mouseX + 18, Main.mouseY + 18), Color.Cyan);
 					return true;
 				}, InterfaceScaleType.UI));
 		}
@@ -160,7 +186,8 @@ namespace ProjectCommander.Common
 				batch.Draw(texture, (at - Main.screenPosition).Floor(), null, light, 0f,
 					new Vector2(CommandBanner.PoleX, texture.Height - 2), 1f, SpriteEffects.None, 0f);
 			}
-			else {
+			// Around the commander it is only worth seeing with a party to command, or in hand
+			else if (Main.LocalPlayer.HasBuff<InCommand>() || Main.LocalPlayer.HeldItem.ModItem is CommandBanner) {
 				Player player = Main.LocalPlayer;
 				DrawAura(batch, player.Center + new Vector2(0f, player.gfxOffY));
 			}
